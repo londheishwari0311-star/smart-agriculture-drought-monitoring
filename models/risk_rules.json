@@ -1,0 +1,20 @@
+{
+  "description": "Configuration of the transparent rule-based rainfall risk indicator. This is NOT a trained machine-learning model.",
+  "normal": "Mean of the same period (monsoon Jun-Sep or calendar month) over 2006-2016 for the same district, computed from this dataset",
+  "departure_formula": "(actual - normal) / normal * 100",
+  "status_bands_percent": {
+    "Excess": ">= +20",
+    "Normal": "-19.99 to +19.99",
+    "Below Normal": "-20 to -59.99 (IMD wording: Deficient)",
+    "Deficient": "<= -60 (IMD wording: Large Deficient)"
+  },
+  "rainy_day_threshold_mm": 2.5,
+  "monsoon_months": [6, 7, 8, 9],
+  "dry_spell_watch_days": 15,
+  "dry_spell_severe_days": 25,
+  "rainfall_points": {"Excess": 0, "Normal": 0, "Below Normal": 1, "Deficient": 2},
+  "dry_spell_points": {"below_watch": 0, "watch_or_more": 1, "severe_or_more": 2},
+  "risk_levels": {"Low": "0 points", "Moderate": "1-2 points", "High": ">= 3 points"},
+  "validation_status": "Thresholds are project choices; not validated against official drought declarations or crop-yield records.",
+  "implemented_in": "dashboard/utils.py (classify_departure, apply_risk_rules)"
+}
